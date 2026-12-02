@@ -1,0 +1,518 @@
+{
+  "name": "CRM -> ERP: criacao com porteiro",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "crm-para-erp",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -180,
+        300
+      ],
+      "name": "Webhook do CRM"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.sankhya.com.br/login",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "appkey",
+              "value": "={{ $env.ERP_APPKEY }}"
+            },
+            {
+              "name": "token",
+              "value": "={{ $env.ERP_TOKEN }}"
+            },
+            {
+              "name": "username",
+              "value": "={{ $env.ERP_USERNAME }}"
+            },
+            {
+              "name": "password",
+              "value": "={{ $env.ERP_PASSWORD }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        40,
+        300
+      ],
+      "name": "Login ERP"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.agendor.com.br/v3/users",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Token {{ $env.CRM_API_TOKEN }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        260,
+        300
+      ],
+      "name": "Usuarios CRM"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.sankhya.com.br/gateway/v1/mge/service.sbr",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "serviceName",
+              "value": "DbExplorerSP.executeQuery"
+            },
+            {
+              "name": "outputType",
+              "value": "json"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Login ERP').first().json.bearerToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"serviceName\": \"DbExplorerSP.executeQuery\", \"requestBody\": {\"sql\": \"SELECT CODVEND, EMAIL FROM TGFVEN WHERE ATIVO = 'S'\"}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        480,
+        300
+      ],
+      "name": "Vendedores ERP"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.sankhya.com.br/gateway/v1/mge/service.sbr",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "serviceName",
+              "value": "DbExplorerSP.executeQuery"
+            },
+            {
+              "name": "outputType",
+              "value": "json"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Login ERP').first().json.bearerToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"serviceName\": \"DbExplorerSP.executeQuery\", \"requestBody\": {\"sql\": \"SELECT CID.CODCID, CID.NOMECID, UFS.UF FROM TSICID CID INNER JOIN TSIUFS UFS ON CID.UF = UFS.CODUF\"}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        700,
+        300
+      ],
+      "name": "Cidades ERP"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Regras espelhadas em src/domain/sincronizacao.ts (testadas lá).\nconst org = $('Webhook do CRM').first().json.body || $('Webhook do CRM').first().json;\nconst dados = org.organization || org;\nconst usuarios = $('Usuarios CRM').first().json.data || [];\nconst vendedores = $('Vendedores ERP').first().json.responseBody?.rows || [];\nconst cidades = $('Cidades ERP').first().json.responseBody?.rows || [];\n\nconst doc = String(dados.cpf || dados.cnpj || '').replace(/\\D/g, '');\nif (!dados.id || !doc || /^0+$/.test(doc)) return [{ json: { pular: true, motivo: 'sem documento' } }];\n\n// dono no CRM -> e-mail -> vendedor no ERP; sem correspondência, vendedor padrão\nconst idDono = dados.ownerUser?.id ?? dados.ownerUser ?? null;\nconst emailDono = (usuarios.find((u) => u.id === idDono)?.email || '').trim().toLowerCase();\nconst vendedor = vendedores.find(([, email]) => email && String(email).trim().toLowerCase() === emailDono);\nconst codvend = vendedor ? vendedor[0] : Number($env.ERP_DEFAULT_CODVEND);\n\nconst end = dados.address || {};\nconst chave = end.city && end.state ? `${String(end.city).toUpperCase()}-${String(end.state).toUpperCase()}` : null;\nconst cidade = cidades.find(([, nome, uf]) => `${String(nome).toUpperCase()}-${String(uf).toUpperCase()}` === chave);\n\nreturn [{ json: {\n  pular: false,\n  idCrm: String(dados.id),\n  documento: doc, // só dígitos: seguro para a consulta do porteiro\n  parceiro: {\n    NOMEPARC: String(dados.name || 'Sem nome').slice(0, 40),\n    RAZAOSOCIAL: String(dados.legalName || dados.name || 'Sem razao').slice(0, 40),\n    CGC_CPF: doc,\n    TIPPESSOA: doc.length === 11 ? 'F' : 'J',\n    CLIENTE: 'S',\n    ATIVO: 'S',\n    CODVEND: codvend,\n    CODCID: cidade ? cidade[0] : Number($env.ERP_DEFAULT_CODCID),\n    EMAIL: dados.contact?.email || null,\n    TELEFONE: dados.contact?.work ? String(dados.contact.work).replace(/\\D/g, '') : null,\n    CEP: end.postal_code ? String(end.postal_code).replace(/\\D/g, '') : null,\n    NUMEND: end.street_number || 'S/N',\n    COMPLEMENTO: end.additional_info || null,\n  },\n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        300
+      ],
+      "name": "Mapear dados"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.pular }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        300
+      ],
+      "name": "Pular?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.sankhya.com.br/gateway/v1/mge/service.sbr",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "serviceName",
+              "value": "DbExplorerSP.executeQuery"
+            },
+            {
+              "name": "outputType",
+              "value": "json"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Login ERP').first().json.bearerToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ serviceName: 'DbExplorerSP.executeQuery', requestBody: { sql: \"SELECT CODPARC FROM TGFPAR WHERE CGC_CPF = '\" + $('Mapear dados').first().json.documento + \"'\" } }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1360,
+        300
+      ],
+      "name": "Porteiro: existe no ERP?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.responseBody.rows.length }}",
+              "operation": "larger",
+              "value2": 0
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        300
+      ],
+      "name": "Ja existe?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.sankhya.com.br/gateway/v1/mge/service.sbr",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "serviceName",
+              "value": "CRUDServiceProvider.saveRecord"
+            },
+            {
+              "name": "outputType",
+              "value": "json"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Login ERP').first().json.bearerToken }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ serviceName: 'CRUDServiceProvider.saveRecord', requestBody: { dataSet: { rootEntity: 'Parceiro', dataRow: { localFields: { AD_IDCRM: { $: $('Mapear dados').first().json.idCrm } }, key: { CODPARC: { $: String($json.responseBody.rows[0][0]) } } } } } }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1800,
+        300
+      ],
+      "name": "Apenas vincular"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.sankhya.com.br/gateway/v1/mge/service.sbr",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "serviceName",
+              "value": "CRUDServiceProvider.saveRecord"
+            },
+            {
+              "name": "outputType",
+              "value": "json"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Login ERP').first().json.bearerToken }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ serviceName: 'CRUDServiceProvider.saveRecord', requestBody: { dataSet: { rootEntity: 'Parceiro', includePresentationFields: 'S', dataRow: { localFields: Object.fromEntries(Object.entries({ ...$('Mapear dados').first().json.parceiro, AD_IDCRM: $('Mapear dados').first().json.idCrm }).filter(([, v]) => v !== null).map(([k, v]) => [k, { $: String(v) }])) }, entity: { fieldset: { list: 'CODPARC' } } } } }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2020,
+        300
+      ],
+      "name": "Criar parceiro"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Saída única para os dois caminhos do porteiro.\nconst mapa = $('Mapear dados').first().json;\nconst existente = $('Porteiro: existe no ERP?').first().json.responseBody?.rows || [];\nlet codparc = existente.length ? existente[0][0] : null;\nif (!codparc) {\n  const r = $json.responseBody || {};\n  codparc = r.entities?.entity?.CODPARC?.$ ?? r.pk?.CODPARC?.$ ?? null;\n}\nif (!codparc) throw new Error('Parceiro sem CODPARC no retorno do ERP');\nreturn [{ json: { idCrm: mapa.idCrm, codparc: String(codparc), acao: existente.length ? 'VINCULAR' : 'CRIAR' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        300
+      ],
+      "name": "Padronizar saida"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.agendor.com.br/v3/organizations/{{ $json.idCrm }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Token {{ $env.CRM_API_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ customFields: { id_erp: $json.codparc } }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2460,
+        300
+      ],
+      "name": "Gravar vinculo no CRM"
+    }
+  ],
+  "connections": {
+    "Webhook do CRM": {
+      "main": [
+        [
+          {
+            "node": "Login ERP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Login ERP": {
+      "main": [
+        [
+          {
+            "node": "Usuarios CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Usuarios CRM": {
+      "main": [
+        [
+          {
+            "node": "Vendedores ERP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vendedores ERP": {
+      "main": [
+        [
+          {
+            "node": "Cidades ERP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cidades ERP": {
+      "main": [
+        [
+          {
+            "node": "Mapear dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mapear dados": {
+      "main": [
+        [
+          {
+            "node": "Pular?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pular?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Porteiro: existe no ERP?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Porteiro: existe no ERP?": {
+      "main": [
+        [
+          {
+            "node": "Ja existe?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ja existe?": {
+      "main": [
+        [
+          {
+            "node": "Apenas vincular",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Criar parceiro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apenas vincular": {
+      "main": [
+        [
+          {
+            "node": "Padronizar saida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Criar parceiro": {
+      "main": [
+        [
+          {
+            "node": "Padronizar saida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Padronizar saida": {
+      "main": [
+        [
+          {
+            "node": "Gravar vinculo no CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

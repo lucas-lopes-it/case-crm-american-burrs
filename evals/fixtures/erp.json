@@ -1,0 +1,1497 @@
+{
+  "dataReferencia": "2026-10-06",
+  "contas": {
+    "1001": {
+      "pedidos": [
+        {
+          "nunota": 49940,
+          "data": "2025-10-10",
+          "valorCentavos": 1342939,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 49980,
+          "data": "2025-12-24",
+          "valorCentavos": 1342937,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50020,
+          "data": "2026-03-09",
+          "valorCentavos": 1342937,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50060,
+          "data": "2026-05-23",
+          "valorCentavos": 1342937,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50100,
+          "data": "2026-08-06",
+          "valorCentavos": 1843250,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide esférica 2"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Dentística",
+          "alunos": 20,
+          "status": "CADASTRADO",
+          "fechamento": "2026-08-06"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Dentística",
+          "alunos": 20,
+          "status": "PREVISTO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Carlos Andrade"
+        }
+      ]
+    },
+    "1002": {
+      "pedidos": [
+        {
+          "nunota": 50057,
+          "data": "2026-02-24",
+          "valorCentavos": 724250,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide 245"
+          ]
+        },
+        {
+          "nunota": 50097,
+          "data": "2026-05-10",
+          "valorCentavos": 724250,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide 245"
+          ]
+        },
+        {
+          "nunota": 50137,
+          "data": "2026-07-24",
+          "valorCentavos": 962000,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide 245"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Endodontia",
+          "alunos": 27,
+          "status": "CADASTRADO",
+          "fechamento": "2026-07-24"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Endodontia",
+          "alunos": 27,
+          "status": "PREVISTO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Carlos Andrade"
+        }
+      ]
+    },
+    "1003": {
+      "pedidos": [
+        {
+          "nunota": 49894,
+          "data": "2025-01-29",
+          "valorCentavos": 1822834,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 49934,
+          "data": "2025-04-14",
+          "valorCentavos": 1822831,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 49974,
+          "data": "2025-06-28",
+          "valorCentavos": 1822831,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50014,
+          "data": "2025-09-11",
+          "valorCentavos": 1822831,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50054,
+          "data": "2025-11-25",
+          "valorCentavos": 1822831,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50094,
+          "data": "2026-02-08",
+          "valorCentavos": 1822831,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50134,
+          "data": "2026-04-24",
+          "valorCentavos": 1822831,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50174,
+          "data": "2026-07-08",
+          "valorCentavos": 3120480,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide tronco-cônica 702"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Prótese",
+          "alunos": 34,
+          "status": "CADASTRADO",
+          "fechamento": "2026-07-08"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Prótese",
+          "alunos": 34,
+          "status": "PREVISTO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Fernanda Rocha"
+        },
+        {
+          "data": "2026-10-03",
+          "tipo": "LIGACAO",
+          "resumo": "Professor pediu retorno depois da reunião de colegiado.",
+          "vendedor": "Fernanda Rocha"
+        }
+      ]
+    },
+    "1004": {
+      "pedidos": [
+        {
+          "nunota": 50211,
+          "data": "2026-07-07",
+          "valorCentavos": 455900,
+          "itens": [
+            "Carbide esférica 2"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Periodontia",
+          "alunos": 41,
+          "status": "CADASTRADO",
+          "fechamento": "2026-07-07"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Periodontia",
+          "alunos": 41,
+          "status": "NAO_RENOVADO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Fernanda Rocha"
+        }
+      ]
+    },
+    "1005": {
+      "pedidos": [
+        {
+          "nunota": 50128,
+          "data": "2025-11-12",
+          "valorCentavos": 1440764,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide 245",
+            "Mandril para peça de mão"
+          ]
+        },
+        {
+          "nunota": 50168,
+          "data": "2026-01-26",
+          "valorCentavos": 1440763,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide 245",
+            "Mandril para peça de mão"
+          ]
+        },
+        {
+          "nunota": 50208,
+          "data": "2026-04-11",
+          "valorCentavos": 1440763,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide 245",
+            "Mandril para peça de mão"
+          ]
+        },
+        {
+          "nunota": 50248,
+          "data": "2026-06-25",
+          "valorCentavos": 2007710,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide 245",
+            "Mandril para peça de mão"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.2",
+          "disciplina": "Dentística",
+          "alunos": 48,
+          "status": "CADASTRADO",
+          "fechamento": "2026-06-25"
+        },
+        {
+          "periodo": "2026.3",
+          "disciplina": "Dentística",
+          "alunos": 48,
+          "status": "NAO_RENOVADO",
+          "fechamento": "2026-07-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Bruno Siqueira"
+        }
+      ]
+    },
+    "1006": {
+      "pedidos": [
+        {
+          "nunota": 49845,
+          "data": "2024-03-05",
+          "valorCentavos": 7841860,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide esférica 2",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 49885,
+          "data": "2024-05-19",
+          "valorCentavos": 7841859,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide esférica 2",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 49925,
+          "data": "2024-08-02",
+          "valorCentavos": 7841859,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide esférica 2",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 49965,
+          "data": "2024-10-16",
+          "valorCentavos": 7841859,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide esférica 2",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50005,
+          "data": "2024-12-30",
+          "valorCentavos": 7841859,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide esférica 2",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50045,
+          "data": "2025-03-15",
+          "valorCentavos": 7841859,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide esférica 2",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50085,
+          "data": "2025-05-29",
+          "valorCentavos": 7841859,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide esférica 2",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50125,
+          "data": "2025-08-12",
+          "valorCentavos": 7841859,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide esférica 2",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50165,
+          "data": "2025-10-26",
+          "valorCentavos": 7841859,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide esférica 2",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50205,
+          "data": "2026-01-09",
+          "valorCentavos": 7841859,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide esférica 2",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50245,
+          "data": "2026-03-25",
+          "valorCentavos": 7841859,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide esférica 2",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50285,
+          "data": "2026-06-08",
+          "valorCentavos": 12500000,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada cilíndrica 2200",
+            "Carbide esférica 2",
+            "Carbide tronco-cônica 702"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.2",
+          "disciplina": "Endodontia",
+          "alunos": 55,
+          "status": "CADASTRADO",
+          "fechamento": "2026-06-08"
+        },
+        {
+          "periodo": "2026.3",
+          "disciplina": "Endodontia",
+          "alunos": 55,
+          "status": "NAO_RENOVADO",
+          "fechamento": "2026-07-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Bruno Siqueira"
+        }
+      ]
+    },
+    "1007": {
+      "pedidos": [
+        {
+          "nunota": 50282,
+          "data": "2026-05-18",
+          "valorCentavos": 530015,
+          "itens": [
+            "Kit acadêmico de brocas"
+          ]
+        },
+        {
+          "nunota": 50322,
+          "data": "2026-08-01",
+          "valorCentavos": 780015,
+          "itens": [
+            "Kit acadêmico de brocas"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Prótese",
+          "alunos": 22,
+          "status": "CADASTRADO",
+          "fechamento": "2026-08-01"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Prótese",
+          "alunos": 22,
+          "status": "PREVISTO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Luana Matos"
+        }
+      ]
+    },
+    "1008": {
+      "pedidos": [
+        {
+          "nunota": 50159,
+          "data": "2025-07-03",
+          "valorCentavos": 3080000,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50199,
+          "data": "2025-09-16",
+          "valorCentavos": 3080000,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50239,
+          "data": "2025-11-30",
+          "valorCentavos": 3080000,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50279,
+          "data": "2026-02-13",
+          "valorCentavos": 3080000,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50319,
+          "data": "2026-04-29",
+          "valorCentavos": 3080000,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50359,
+          "data": "2026-07-13",
+          "valorCentavos": 5600000,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Kit de polimento de resina"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Periodontia",
+          "alunos": 29,
+          "status": "CADASTRADO",
+          "fechamento": "2026-07-13"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Periodontia",
+          "alunos": 29,
+          "status": "PREVISTO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Luana Matos"
+        },
+        {
+          "data": "2026-10-01",
+          "tipo": "LIGACAO",
+          "resumo": "Professor pediu retorno depois da reunião de colegiado.",
+          "vendedor": "Luana Matos"
+        }
+      ]
+    },
+    "1009": {
+      "pedidos": [
+        {
+          "nunota": 50396,
+          "data": "2026-06-16",
+          "valorCentavos": 99990,
+          "itens": [
+            "Carbide 245"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.2",
+          "disciplina": "Dentística",
+          "alunos": 36,
+          "status": "CADASTRADO",
+          "fechamento": "2026-06-16"
+        },
+        {
+          "periodo": "2026.3",
+          "disciplina": "Dentística",
+          "alunos": 36,
+          "status": "NAO_RENOVADO",
+          "fechamento": "2026-07-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Luana Matos"
+        },
+        {
+          "data": "2026-09-16",
+          "tipo": "OPT_OUT",
+          "resumo": "Contato pediu para não receber mensagens comerciais.",
+          "vendedor": "Luana Matos"
+        }
+      ]
+    },
+    "1010": {
+      "pedidos": [
+        {
+          "nunota": 50193,
+          "data": "2025-05-04",
+          "valorCentavos": 1270900,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50233,
+          "data": "2025-07-18",
+          "valorCentavos": 1270900,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50273,
+          "data": "2025-10-01",
+          "valorCentavos": 1270900,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50313,
+          "data": "2025-12-15",
+          "valorCentavos": 1270900,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50353,
+          "data": "2026-02-28",
+          "valorCentavos": 1270900,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50393,
+          "data": "2026-05-14",
+          "valorCentavos": 1270900,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50433,
+          "data": "2026-07-28",
+          "valorCentavos": 2250000,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Endodontia",
+          "alunos": 43,
+          "status": "CADASTRADO",
+          "fechamento": "2026-07-28"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Endodontia",
+          "alunos": 43,
+          "status": "PREVISTO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Carlos Andrade"
+        }
+      ]
+    },
+    "1011": {
+      "pedidos": [
+        {
+          "nunota": 50390,
+          "data": "2026-02-03",
+          "valorCentavos": 1435410,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50430,
+          "data": "2026-04-19",
+          "valorCentavos": 1435410,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50470,
+          "data": "2026-07-03",
+          "valorCentavos": 1430820,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide tronco-cônica 702"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Prótese",
+          "alunos": 50,
+          "status": "CADASTRADO",
+          "fechamento": "2026-07-03"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Prótese",
+          "alunos": 50,
+          "status": "NAO_RENOVADO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "José Roberto Cavalcanti de Albuquerque Filho"
+        }
+      ]
+    },
+    "1012": {
+      "pedidos": [
+        {
+          "nunota": 50467,
+          "data": "2026-05-21",
+          "valorCentavos": 330450,
+          "itens": [
+            "Diamantada cilíndrica 2200"
+          ]
+        },
+        {
+          "nunota": 50507,
+          "data": "2026-08-04",
+          "valorCentavos": 310450,
+          "itens": [
+            "Diamantada cilíndrica 2200"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Periodontia",
+          "alunos": 57,
+          "status": "CADASTRADO",
+          "fechamento": "2026-08-04"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Periodontia",
+          "alunos": 57,
+          "status": "PREVISTO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Fernanda Rocha"
+        },
+        {
+          "data": "2026-09-27",
+          "tipo": "WHATSAPP",
+          "resumo": "Mensagem enviada, sem resposta.",
+          "vendedor": "Fernanda Rocha"
+        }
+      ]
+    },
+    "1013": {
+      "pedidos": [
+        {
+          "nunota": 50384,
+          "data": "2025-08-14",
+          "valorCentavos": 3336194,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Carbide 245"
+          ]
+        },
+        {
+          "nunota": 50424,
+          "data": "2025-10-28",
+          "valorCentavos": 3336192,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Carbide 245"
+          ]
+        },
+        {
+          "nunota": 50464,
+          "data": "2026-01-11",
+          "valorCentavos": 3336192,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Carbide 245"
+          ]
+        },
+        {
+          "nunota": 50504,
+          "data": "2026-03-27",
+          "valorCentavos": 3336192,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Carbide 245"
+          ]
+        },
+        {
+          "nunota": 50544,
+          "data": "2026-06-10",
+          "valorCentavos": 4875330,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Carbide 245"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.2",
+          "disciplina": "Dentística",
+          "alunos": 24,
+          "status": "CADASTRADO",
+          "fechamento": "2026-06-10"
+        },
+        {
+          "periodo": "2026.3",
+          "disciplina": "Dentística",
+          "alunos": 24,
+          "status": "NAO_RENOVADO",
+          "fechamento": "2026-07-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Bruno Siqueira"
+        },
+        {
+          "data": "2026-10-04",
+          "tipo": "LIGACAO",
+          "resumo": "Professor pediu retorno depois da reunião de colegiado.",
+          "vendedor": "Bruno Siqueira"
+        }
+      ]
+    },
+    "1014": {
+      "pedidos": [
+        {
+          "nunota": 50541,
+          "data": "2026-04-15",
+          "valorCentavos": 640000,
+          "itens": [
+            "Carbide esférica 2",
+            "Mandril para peça de mão"
+          ]
+        },
+        {
+          "nunota": 50581,
+          "data": "2026-06-29",
+          "valorCentavos": 640000,
+          "itens": [
+            "Carbide esférica 2",
+            "Mandril para peça de mão"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.2",
+          "disciplina": "Endodontia",
+          "alunos": 31,
+          "status": "CADASTRADO",
+          "fechamento": "2026-06-29"
+        },
+        {
+          "periodo": "2026.3",
+          "disciplina": "Endodontia",
+          "alunos": 31,
+          "status": "NAO_RENOVADO",
+          "fechamento": "2026-07-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Carlos Andrade"
+        }
+      ]
+    },
+    "1015": {
+      "pedidos": [
+        {
+          "nunota": 50498,
+          "data": "2025-12-08",
+          "valorCentavos": 2703704,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50538,
+          "data": "2026-02-21",
+          "valorCentavos": 2703704,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50578,
+          "data": "2026-05-07",
+          "valorCentavos": 2703704,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide tronco-cônica 702"
+          ]
+        },
+        {
+          "nunota": 50618,
+          "data": "2026-07-21",
+          "valorCentavos": 2999999,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide tronco-cônica 702"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Prótese",
+          "alunos": 38,
+          "status": "CADASTRADO",
+          "fechamento": "2026-07-21"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Prótese",
+          "alunos": 38,
+          "status": "PREVISTO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Luana Matos"
+        }
+      ]
+    },
+    "1016": {
+      "pedidos": [
+        {
+          "nunota": 50575,
+          "data": "2026-02-10",
+          "valorCentavos": 1050000,
+          "itens": [
+            "Diamantada cilíndrica 2200",
+            "Carbide 245"
+          ]
+        },
+        {
+          "nunota": 50615,
+          "data": "2026-04-26",
+          "valorCentavos": 1050000,
+          "itens": [
+            "Diamantada cilíndrica 2200",
+            "Carbide 245"
+          ]
+        },
+        {
+          "nunota": 50655,
+          "data": "2026-07-10",
+          "valorCentavos": 1050000,
+          "itens": [
+            "Diamantada cilíndrica 2200",
+            "Carbide 245"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Periodontia",
+          "alunos": 45,
+          "status": "CADASTRADO",
+          "fechamento": "2026-07-10"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Periodontia",
+          "alunos": 45,
+          "status": "PREVISTO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Fernanda Rocha"
+        },
+        {
+          "data": "2026-09-16",
+          "tipo": "OPT_OUT",
+          "resumo": "Contato pediu para não receber mensagens comerciais.",
+          "vendedor": "Fernanda Rocha"
+        }
+      ]
+    },
+    "1017": {
+      "pedidos": [
+        {
+          "nunota": 50372,
+          "data": "2024-10-28",
+          "valorCentavos": 5685525,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50412,
+          "data": "2025-01-11",
+          "valorCentavos": 5685525,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50452,
+          "data": "2025-03-27",
+          "valorCentavos": 5685525,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50492,
+          "data": "2025-06-10",
+          "valorCentavos": 5685525,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50532,
+          "data": "2025-08-24",
+          "valorCentavos": 5685525,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50572,
+          "data": "2025-11-07",
+          "valorCentavos": 5685525,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50612,
+          "data": "2026-01-21",
+          "valorCentavos": 5685525,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50652,
+          "data": "2026-04-06",
+          "valorCentavos": 5685525,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Kit de polimento de resina"
+          ]
+        },
+        {
+          "nunota": 50692,
+          "data": "2026-06-20",
+          "valorCentavos": 7420600,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Diamantada tronco-cônica 3216",
+            "Carbide esférica 2",
+            "Kit de polimento de resina"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.2",
+          "disciplina": "Dentística",
+          "alunos": 52,
+          "status": "CADASTRADO",
+          "fechamento": "2026-06-20"
+        },
+        {
+          "periodo": "2026.3",
+          "disciplina": "Dentística",
+          "alunos": 52,
+          "status": "NAO_RENOVADO",
+          "fechamento": "2026-07-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Carlos Andrade"
+        },
+        {
+          "data": "2026-09-30",
+          "tipo": "LIGACAO",
+          "resumo": "Professor pediu retorno depois da reunião de colegiado.",
+          "vendedor": "Carlos Andrade"
+        }
+      ]
+    },
+    "1018": {
+      "pedidos": [
+        {
+          "nunota": 50729,
+          "data": "2026-08-05",
+          "valorCentavos": 125000,
+          "itens": [
+            "Carbide tronco-cônica 702"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Endodontia",
+          "alunos": 59,
+          "status": "CADASTRADO",
+          "fechamento": "2026-08-05"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Endodontia",
+          "alunos": 59,
+          "status": "PREVISTO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Bruno Siqueira"
+        }
+      ]
+    },
+    "1019": {
+      "pedidos": [
+        {
+          "nunota": 50566,
+          "data": "2025-06-04",
+          "valorCentavos": 2133340,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50606,
+          "data": "2025-08-18",
+          "valorCentavos": 2133340,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50646,
+          "data": "2025-11-01",
+          "valorCentavos": 2133340,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50686,
+          "data": "2026-01-15",
+          "valorCentavos": 2133340,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50726,
+          "data": "2026-03-31",
+          "valorCentavos": 2133340,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide esférica 2"
+          ]
+        },
+        {
+          "nunota": 50766,
+          "data": "2026-06-14",
+          "valorCentavos": 3333300,
+          "itens": [
+            "Diamantada esférica 1012",
+            "Carbide esférica 2"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.2",
+          "disciplina": "Prótese",
+          "alunos": 26,
+          "status": "CADASTRADO",
+          "fechamento": "2026-06-14"
+        },
+        {
+          "periodo": "2026.3",
+          "disciplina": "Prótese",
+          "alunos": 26,
+          "status": "NAO_RENOVADO",
+          "fechamento": "2026-07-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Fernanda Rocha"
+        },
+        {
+          "data": "2026-09-29",
+          "tipo": "LIGACAO",
+          "resumo": "Professor pediu retorno depois da reunião de colegiado.",
+          "vendedor": "Fernanda Rocha"
+        }
+      ]
+    },
+    "1020": {
+      "pedidos": [
+        {
+          "nunota": 50723,
+          "data": "2026-02-17",
+          "valorCentavos": 870420,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide 245"
+          ]
+        },
+        {
+          "nunota": 50763,
+          "data": "2026-05-03",
+          "valorCentavos": 870420,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide 245"
+          ]
+        },
+        {
+          "nunota": 50803,
+          "data": "2026-07-17",
+          "valorCentavos": 870420,
+          "itens": [
+            "Diamantada tronco-cônica 3216",
+            "Carbide 245"
+          ]
+        }
+      ],
+      "kits": [
+        {
+          "periodo": "2026.3",
+          "disciplina": "Periodontia",
+          "alunos": 33,
+          "status": "CADASTRADO",
+          "fechamento": "2026-07-17"
+        },
+        {
+          "periodo": "2026.4",
+          "disciplina": "Periodontia",
+          "alunos": 33,
+          "status": "PREVISTO",
+          "fechamento": "2026-10-20"
+        }
+      ],
+      "atividades": [
+        {
+          "data": "2026-08-19",
+          "tipo": "VISITA",
+          "resumo": "Visita de rotina ao curso; kit do período em uso.",
+          "vendedor": "Luana Matos"
+        }
+      ]
+    }
+  },
+  "esperado": {
+    "1001": "CONTATAR_AGORA",
+    "1002": "CONTATAR_AGORA",
+    "1003": "AGUARDAR",
+    "1004": "CONTATAR_AGORA",
+    "1005": "CONTATAR_AGORA",
+    "1006": "CONTATAR_AGORA",
+    "1007": "CONTATAR_AGORA",
+    "1008": "AGUARDAR",
+    "1009": "NAO_CONTATAR",
+    "1010": "CONTATAR_AGORA",
+    "1011": "CONTATAR_AGORA",
+    "1012": "CONTATAR_AGORA",
+    "1013": "AGUARDAR",
+    "1014": "CONTATAR_AGORA",
+    "1015": "CONTATAR_AGORA",
+    "1016": "NAO_CONTATAR",
+    "1017": "AGUARDAR",
+    "1018": "CONTATAR_AGORA",
+    "1019": "AGUARDAR",
+    "1020": "CONTATAR_AGORA"
+  },
+  "farolAnterior": {
+    "1001": "AMARELO",
+    "1002": "AMARELO",
+    "1003": "AMARELO",
+    "1004": "VERMELHO",
+    "1005": "VERMELHO",
+    "1006": "VERMELHO",
+    "1007": "AMARELO",
+    "1008": "AMARELO",
+    "1009": "VERMELHO",
+    "1010": "VERMELHO",
+    "1011": "VERMELHO",
+    "1012": "AMARELO",
+    "1013": "VERMELHO",
+    "1014": "PRETO",
+    "1015": "AMARELO",
+    "1016": "AMARELO",
+    "1017": "VERMELHO",
+    "1018": "AMARELO",
+    "1019": "VERMELHO",
+    "1020": "AMARELO"
+  }
+}

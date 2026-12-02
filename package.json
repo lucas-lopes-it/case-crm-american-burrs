@@ -12,9 +12,12 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "eval": "tsx scripts/eval-briefing.ts",
-    "eval:compare": "tsx scripts/eval-compare.ts"
+    "eval:compare": "tsx scripts/eval-compare.ts",
+    "lab:eval": "tsx lab/scripts/eval-agente.ts",
+    "lab:cycle": "tsx lab/scripts/ciclo-diario.ts"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@types/node": "^26.6.4",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
