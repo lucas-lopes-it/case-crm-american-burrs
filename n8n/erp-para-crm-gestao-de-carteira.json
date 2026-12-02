@@ -1,0 +1,334 @@
+{
+  "name": "ERP -> CRM: gestao de carteira",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -180,
+        300
+      ],
+      "name": "A cada 15 min"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.sankhya.com.br/login",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "appkey",
+              "value": "={{ $env.ERP_APPKEY }}"
+            },
+            {
+              "name": "token",
+              "value": "={{ $env.ERP_TOKEN }}"
+            },
+            {
+              "name": "username",
+              "value": "={{ $env.ERP_USERNAME }}"
+            },
+            {
+              "name": "password",
+              "value": "={{ $env.ERP_PASSWORD }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        40,
+        300
+      ],
+      "name": "Login ERP"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.agendor.com.br/v3/users",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Token {{ $env.CRM_API_TOKEN }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        260,
+        300
+      ],
+      "name": "Usuarios CRM"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.sankhya.com.br/gateway/v1/mge/service.sbr",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "serviceName",
+              "value": "DbExplorerSP.executeQuery"
+            },
+            {
+              "name": "outputType",
+              "value": "json"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Login ERP').first().json.bearerToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"serviceName\": \"DbExplorerSP.executeQuery\", \"requestBody\": {\"sql\": \"SELECT CODVEND, EMAIL FROM TGFVEN WHERE ATIVO = 'S'\"}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        480,
+        300
+      ],
+      "name": "Vendedores ERP"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.sankhya.com.br/gateway/v1/mge/service.sbr",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "serviceName",
+              "value": "DbExplorerSP.executeQuery"
+            },
+            {
+              "name": "outputType",
+              "value": "json"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Login ERP').first().json.bearerToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"serviceName\": \"DbExplorerSP.executeQuery\", \"requestBody\": {\"sql\": \"SELECT P.CODPARC, P.NOMEPARC, P.RAZAOSOCIAL, P.CGC_CPF, P.TIPPESSOA, P.EMAIL, P.TELEFONE, P.CEP, P.NUMEND, P.COMPLEMENTO, CID.NOMECID, UFS.UF, P.CODVEND FROM TGFPAR P LEFT JOIN TSICID CID ON P.CODCID = CID.CODCID LEFT JOIN TSIUFS UFS ON CID.UF = UFS.CODUF WHERE P.ATIVO = 'S' AND P.CLIENTE = 'S' AND P.DHALTER >= SYSDATE - (30/1440)\"}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        700,
+        300
+      ],
+      "name": "Buscar alterados"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Regras espelhadas em src/domain/sincronizacao.ts (testadas lá).\nconst usuarios = $('Usuarios CRM').first().json.data || [];\nconst vendedores = $('Vendedores ERP').first().json.responseBody?.rows || [];\nconst linhas = $('Buscar alterados').first().json.responseBody?.rows || [];\nconst ID_PADRAO = Number($env.CRM_DEFAULT_OWNER_ID);\n\nconst emailDoVendedor = {};\nfor (const [codvend, email] of vendedores) if (email) emailDoVendedor[String(codvend)] = String(email).trim().toLowerCase();\nconst usuarioPorEmail = {};\nfor (const u of usuarios) if (u.email) usuarioPorEmail[String(u.email).trim().toLowerCase()] = u.id;\n\nconst saida = [];\nfor (const r of linhas) {\n  // 0 CODPARC, 1 NOMEPARC, 2 RAZAOSOCIAL, 3 CGC_CPF, 4 TIPPESSOA, 5 EMAIL, 6 TELEFONE,\n  // 7 CEP, 8 NUMEND, 9 COMPLEMENTO, 10 NOMECID, 11 UF, 12 CODVEND\n  const doc = String(r[3] || '').replace(/\\D/g, '');\n  if (!doc || /^0+$/.test(doc)) continue; // sem documento não há chave para o upsert\n\n  const pessoa = doc.length === 11 || r[4] === 'F';\n  const email = emailDoVendedor[String(r[12])];\n  const dono = (email && usuarioPorEmail[email]) || ID_PADRAO; // ninguém fica sem dono\n\n  const endereco = { country: 'Brasil', postal_code: r[7], street_number: r[8], additional_info: r[9], city: r[10], state: r[11] };\n  for (const k of Object.keys(endereco)) if (endereco[k] == null || endereco[k] === '') delete endereco[k];\n  const contato = {};\n  if (r[5]) contato.email = r[5];\n  if (r[6]) contato.work = String(r[6]).replace(/\\D/g, '');\n\n  const payload = pessoa\n    ? { name: r[1] || r[2], cpf: doc, contact: contato, address: endereco, ownerUser: dono, customFields: { id_erp: String(r[0]) } }\n    : { name: r[1] || r[2], legalName: r[2] || null, cnpj: doc, contact: contato, address: endereco, ownerUser: dono, customFields: { id_erp: String(r[0]) } };\n\n  saida.push({ json: { codparc: r[0], endpoint: `https://api.agendor.com.br/v3/${pessoa ? 'people' : 'organizations'}/upsert`, payload } });\n}\nreturn saida;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        300
+      ],
+      "name": "Transformar"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.endpoint }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Token {{ $env.CRM_API_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 300
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1140,
+        300
+      ],
+      "name": "Upsert no CRM"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.sankhya.com.br/gateway/v1/mge/service.sbr",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "serviceName",
+              "value": "CRUDServiceProvider.saveRecord"
+            },
+            {
+              "name": "outputType",
+              "value": "json"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Login ERP').first().json.bearerToken }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ serviceName: 'CRUDServiceProvider.saveRecord', requestBody: { dataSet: { rootEntity: 'Parceiro', dataRow: { localFields: { AD_IDCRM: { $: String($json.data.id) } }, key: { CODPARC: { $: String($('Transformar').item.json.codparc) } } } } } }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1360,
+        300
+      ],
+      "name": "Gravar vinculo no ERP"
+    }
+  ],
+  "connections": {
+    "A cada 15 min": {
+      "main": [
+        [
+          {
+            "node": "Login ERP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Login ERP": {
+      "main": [
+        [
+          {
+            "node": "Usuarios CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Usuarios CRM": {
+      "main": [
+        [
+          {
+            "node": "Vendedores ERP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vendedores ERP": {
+      "main": [
+        [
+          {
+            "node": "Buscar alterados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar alterados": {
+      "main": [
+        [
+          {
+            "node": "Transformar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transformar": {
+      "main": [
+        [
+          {
+            "node": "Upsert no CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert no CRM": {
+      "main": [
+        [
+          {
+            "node": "Gravar vinculo no ERP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

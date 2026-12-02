@@ -22,3 +22,5 @@ jobs:
       - run: npm test
       - name: Evals in mock mode (no API key)
         run: npm run eval -- --mock
+      - name: Lab agent evals in mock mode, with the regression gate
+        run: npm run lab:eval -- --mock --portao

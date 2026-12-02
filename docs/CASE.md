@@ -67,9 +67,10 @@ for the whole class and a cost ceiling per student.
 ## Order mattered more than tools
 
 I validated the hypothesis first on an off-the-shelf CRM, to save time, and built the integrations
-from scratch instead of paying for ready-made ones. Only after seeing reps use it did I move the
-CRM, pipeline and kit builder into our own low-code application, built and validated together with
-the field team and adopted by the sales executives.
+from scratch instead of paying for ready-made ones. Only after seeing reps use it did the CRM and
+the sales force tool move into our own low-code application. I defined its requirements, flows and
+architecture, IT built it in house, and it was validated together with the field team and adopted
+by the sales executives.
 
 The result was over 60% reduction in commercial tool costs at the MVP stage, and 80% at full
 rollout. One of the two licenses was dropped first, and the kit builder validated replacing the

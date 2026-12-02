@@ -101,11 +101,44 @@ professor and knows on the spot whether it can be registered.
 **Accepted cost:** business rules in one more system, which needs to follow along when sales
 changes the minimum or the ceiling.
 
+## P7. Two pipelines: the academic sale is not a direct sale
+
+**Choice:** the CRM for the MVP was chosen for letting the academic pipeline (contact or visit, kit
+building, kit validation, in registration, kit registered) run apart from the direct sales
+pipeline, with the course discipline as a field of the opportunity.
+
+**Why:** the previous CRM ran everything in one pipeline. An academic sale takes months, goes
+through a professor and ends in a kit. A direct sale to a distributor is an order. Measured
+together, neither could be managed.
+
+**Alternatives**
+- Keep the previous CRM and adapt the single pipeline. No migration, but the academic cycle stays
+  invisible and the integration fields did not exist.
+- Build our own CRM from the start. Full control, but pays the cost of building before knowing
+  whether reps would use it ([P5](#p5-validate-on-an-existing-platform-before-building)).
+
+**Criteria that decided:** separate pipelines, an API the orchestrator could use, the discipline
+field for segmentation, cost, and an interface the sales team found easier.
+
+**Accepted cost:** a migration of the sales team to a new tool, knowing it could be a temporary one.
+
+## P8. Kit building leaves the CRM
+
+**Choice:** products are not managed in the CRM. The ERP owns the product catalog, a dedicated kit
+application reads it, the rep builds the kit there, a manager approves or rejects it, and only then
+the order is created in the ERP.
+
+**Why:** a kit is a composition with rules, stock and price, and a CRM is a relationship tool.
+Forcing the kit into the CRM would copy the catalog into a place that cannot keep it right.
+
+**Accepted cost:** one more application for the rep, connected to the pipeline by the orchestrator:
+the opportunity changes stage in the CRM and the kit moves in the app.
+
 # Architecture decisions (reconstruction)
 
 ## A1. n8n as orchestrator, business rules in our own code
 
-**Status:** phase 2.
+**Status:** the integration rules are tested code (`src/domain/sincronizacao.ts`) and the workflows are in `n8n/`, sanitized. The app the workflows call is phase 2.
 
 **Choice:** n8n handles scheduling, webhooks and routing, and only makes HTTP calls to the app.
 Traffic light, kit validation, the Claude call, zod validation and fallback live in TypeScript,
@@ -123,7 +156,7 @@ review in a diff.
 
 ## A2. Materialized view with a daily refresh, not a real-time query
 
-**Status:** phase 2.
+**Status:** the traffic light is implemented in SQL (`sql/02_farol_rfm.sql`) and tested on an embedded Postgres. The materialized refresh job is phase 2.
 
 **Choice:** `vw_farol_rfm` is a materialized view, refreshed once a day by n8n with
 `REFRESH MATERIALIZED VIEW CONCURRENTLY`. The `dt_referencia` column shows the calculation date.
@@ -174,7 +207,7 @@ accessed with a read-only role. The CRM lives in the `crm` schema.
 
 ## A5. Traffic light rule duplicated in SQL and TypeScript
 
-**Status:** implemented in TypeScript; the SQL side and the parity test in phase 2.
+**Status:** implemented on both sides, with the parity test in `tests/sql-farol.test.ts`.
 
 **Choice:** `erp.fn_farol(dias)` feeds the view, and `classificarFarol(dias)` is used in the app. In
 phase 2, an integration test compares both for 0 to 200 days and for null.
@@ -274,3 +307,54 @@ included.
 window after the customer's last message. Winning back an inactive customer would require an
 approved template. The mock only logs a warning, and the topic is recorded here as a point of
 attention.
+
+## A11. Delta sync with an overlap window and upsert
+
+**Status:** implemented as tested rules (`src/domain/sincronizacao.ts`) and as a sanitized workflow
+(`n8n/erp-para-crm-gestao-de-carteira.json`).
+
+**Choice:** every 15 minutes the job reads only the partners changed in the ERP in the last 30
+minutes and upserts them in the CRM by document (CPF or CNPJ). CRM writes go one at a time with a
+pause between them.
+
+**Alternatives**
+- Full sync on every run. Simple, but it reads the whole partner base from the ERP each time.
+- A window equal to the interval. No repeated work, but a run that starts late loses records.
+
+**Accepted cost:** every record is processed twice on average. The upsert makes that harmless, and
+the pause keeps the job under the CRM's rate limit at the price of a slower run.
+
+## A12. Portfolio owner matched by email, with a default owner
+
+**Status:** implemented as tested rules and in the same workflow.
+
+**Choice:** the ERP salesperson is matched to the CRM user by email, and the account lands in that
+rep's portfolio. With no match, the account goes to a default user who redistributes it.
+
+**Why:** a first version only copied the salesperson code into a field. The data was in the CRM
+and the account was in nobody's portfolio, so no rep saw it. Syncing data is not the same as
+distributing the portfolio.
+
+**Accepted cost:** the match depends on the two systems keeping the same email for each rep. When
+they drift, accounts pile up with the default user until someone fixes the record.
+
+## A13. The gatekeeper: the CRM never overwrites the ERP
+
+**Status:** implemented as tested rules and as a sanitized workflow
+(`n8n/crm-para-erp-criacao-com-porteiro.json`).
+
+**Choice:** when a company is created or edited in the CRM, the integration first asks the ERP
+whether that document already exists. If it does, it writes only the link between the two records
+and touches no registration data. Only when it does not exist is the partner created.
+
+**Why:** the ERP is where invoicing and tax data live. The first version of the flow created the
+partner on every event, which would duplicate a customer or let a typo in the CRM replace a fiscal
+address.
+
+**Alternatives**
+- Let the CRM update the ERP record. Keeps both sides equal, but gives the sales tool write access
+  to fiscal data.
+- One-way sync only, ERP to CRM. Safest, but a new prospect would have to be typed twice.
+
+**Accepted cost:** a correction made in the CRM does not reach the ERP. Registration changes are
+made in the ERP and flow back through [A11](#a11-delta-sync-with-an-overlap-window-and-upsert).
