@@ -1,0 +1,67 @@
+name: Evals on the real model
+
+# Started by hand. Needs the ANTHROPIC_API_KEY repository secret.
+# The report shows on the run's summary page and is kept as an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: What to evaluate
+        type: choice
+        options:
+          - briefing
+          - agent
+        default: briefing
+      model:
+        description: Model ID (leave empty for the default)
+        required: false
+        default: ""
+      label:
+        description: Label for this run (optional)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run the eval
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ inputs.model }}
+          TARGET: ${{ inputs.target }}
+          LABEL: ${{ inputs.label }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "Add the ANTHROPIC_API_KEY secret in Settings > Secrets and variables > Actions." >&2
+            exit 1
+          fi
+          if [ "$TARGET" = "agent" ]; then
+            npm run lab:eval -- --rotulo "$LABEL"
+          else
+            npm run eval -- --rotulo "$LABEL"
+          fi
+      - name: Publish the report on the summary page
+        if: always()
+        run: |
+          for f in evals/runs/*.md lab/runs/*.md; do
+            [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: |
+            evals/runs/
+            evals/historico.csv
+            lab/runs/
