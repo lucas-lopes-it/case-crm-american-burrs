@@ -84,4 +84,35 @@ versions.
 n8n, CRM and kit app, WhatsApp mock.
 
 **P and A decisions.** P is a product decision, made in the original system. A is an architecture
-decision for the reconstruction.
+decision for the reconstruction. L is a lab decision, kept in `lab/DECISIONS.md`.
+
+## Integration
+
+**RFM.** Recency, frequency and monetary value. Recency drives the traffic light color; frequency,
+value and purchase cycle travel with it.
+
+**Purchase cycle** (`ciclo_compra_dias`). The average number of days between an account's purchases.
+
+**Academic pipeline.** The five stages of an academic sale: contact or visit, kit building, kit
+validation, in registration, kit registered. It runs apart from the direct sales pipeline.
+
+**Delta sync.** Reading only what changed in the ERP since the last window, instead of everything.
+
+**Portfolio owner** (`dono`). The CRM user who sees the account, matched to the ERP salesperson.
+
+**Gatekeeper** (`porteiro`). The check that stops the CRM from overwriting or duplicating an ERP
+record.
+
+## Lab
+
+**Lab.** Experiments and new features run on top of the delivered product, in `lab/`.
+
+**Trigger** (`gatilho`). The event that wakes the agent: an account that just turned red or black.
+
+**Plan** (`plano`). What the agent delivers for review: the decision, its reason and, when it is
+time to talk, the briefing with the messages.
+
+**Edit rate** (`taxaEdicao`). How much of the draft the rep changed before sending.
+
+**Gate** (`portao`). The check that blocks a prompt or model change when a guardrail drops below
+100%.

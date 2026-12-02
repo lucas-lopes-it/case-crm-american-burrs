@@ -6,17 +6,39 @@ learns to do and that can be verified in the repository.
 The direction comes from the [vision](../vision/vision.md): every new capability has to reduce what
 the rep reads before acting.
 
-## The product in production
+## The product roadmap
 
-The original system ran at American Burrs. These phases happened there and have no code here.
+Organized by outcome. Each phase was a bet, and the next one only started after it paid off. The
+bets are explained in the [strategy](strategy.md).
 
-| Phase | What shipped | What it validated |
+### Delivered
+
+| Phase | Outcome | What shipped | Result |
+|---|---|---|---|
+| Discovery | Know who decides and when | Lean Inception across four business areas, 14 functions mapped | The professor as decision maker and the term-based cycle |
+| MVP | Reps act on an account that arrives already read | Academic pipeline on a market CRM, kit application, ERP and CRM synced in both directions, traffic light on the account, briefing drafted by an LLM | Used day to day. Over 60% lower commercial tool costs |
+| Own product | One commercial flow on our own product | CRM and sales force tool in our own low-code application, built in house by IT, extended from the academic kit to all sales | Both licenses dropped. 80% lower commercial tool costs |
+
+### Next
+
+Not delivered. This is the order I would take from where the product stood.
+
+| Outcome | What it takes | How we know it worked |
 |---|---|---|
-| Discovery | Lean Inception across four business areas | The professor as decision maker and the term-based cycle |
-| MVP | Traffic light and briefing on top of a market CRM, with integrations built from scratch | That reps act on a ready-made briefing |
-| Own product | CRM, pipeline and kit builder in our own low-code application | Over 60% reduction in commercial tool costs at the MVP stage, 80% at full rollout |
+| Know whether anticipation works | Instrument repurchase in the following term and the time between red and first contact | The north star has a number per term |
+| The rep knows where to start | Daily queue ranked by revenue over the last 12 months | Time to first contact falls on the highest-revenue accounts |
+| The text needs less editing | Different tone for anticipating and for winning back, and a record of what the rep changed | More briefings sent without edits |
 
-## Reconstruction capabilities
+### Later
+
+| Outcome | Why it waits |
+|---|---|
+| Demand visible one cycle earlier for purchasing, production and finance | It depends on the north star being measured first |
+| Win-back by WhatsApp to inactive customers | Needs an approved message template, because inactive customers fall outside the API's 24-hour window |
+
+## The repository log
+
+What was rebuilt here, sprint by sprint. This is the log of the reconstruction, not the product roadmap.
 
 | Capability | Status | Sprint |
 |---|---|---|
@@ -33,54 +55,32 @@ The original system ran at American Burrs. These phases happened there and have 
 | Sprint ritual (review, retrospective, learning) | Shipped | 003 |
 | Open governance and continuous integration | Shipped | 003 |
 | Documentation in English | Shipped | 003 |
-| Prompt v2 with distinct tone for anticipation and win-back | Next | 004 |
-| Daily queue ranked by revenue over the last 12 months | Next | 005 |
-| Recording the difference between draft and sent text | Next | 006 |
-| ERP simulated in Postgres with the traffic light view | Later | phase 2 |
-| Parity test between the SQL and TypeScript rule | Later | phase 2 |
-| Orchestration in n8n | Later | phase 2 |
+| Customer view in SQL with RFM, tested on an embedded Postgres | Shipped | 004 |
+| Parity test between the SQL and TypeScript rule | Shipped | 004 |
+| Integration rules as tested code: delta, portfolio owner, gatekeeper | Shipped | 004 |
+| Sanitized n8n workflows, ERP to CRM and CRM to ERP | Shipped | 004 |
+| Discovery, MVP, architecture and backlog from the production documentation | Shipped | 004 |
+| Lab separated from the delivered product | Shipped | 004 |
+| Materialized refresh job for the customer view | Later | phase 2 |
 | CRM and kit app | Later | phase 2 |
 | WhatsApp mock with the Cloud API contract | Later | phase 2 |
 | First win-back message as an approved template | Later | phase 2 |
 
 ## Current focus
 
-### Sprint 003: the layers around the code
+### Sprint 004: the real case, end to end
 
 Shipped in this sprint:
 
-- vision, manifesto, principles and glossary in `docs/vision/`;
-- this roadmap by capability;
-- review, retrospective and learning for sprints 001 and 002 in `docs/sprints/`;
-- license, code of conduct, security policy and contributing guide;
-- pull request template, issue templates and continuous integration with typecheck, tests and evals
-  in mock mode;
-- the whole documentation in English, with a cover image for the social preview.
+- the customer view in SQL, with recency, frequency, value and purchase cycle, and the parity test
+  against the TypeScript rule;
+- the integration rules as tested code, and the two workflows that carried them, sanitized;
+- discovery, MVP, architecture and backlog written from the documentation of the time;
+- the lab, apart from the delivered product.
 
-## Next
+## Experiments
 
-### Sprint 004: prompt v2
-
-**Problem:** prompt v1 uses the same tone for a red account and a black account. Anticipating a kit
-and winning back a professor who skipped the cycle are different conversations.
-
-**Deliverable:** a prompt v2 with a distinct instruction per color, compared with v1 in the evals,
-criterion by criterion.
-
-**How we know it worked:** v2 keeps 100% on the guardrails and the difference in tone shows up across
-the 20 accounts without increasing the fallback rate.
-
-### Sprint 005: daily queue
-
-**Problem:** when several accounts trigger on the same day, the rep doesn't know where to start.
-
-**Deliverable:** ranking by revenue over the last 12 months, with tests.
-
-### Sprint 006: measuring edits
-
-**Problem:** the "briefings sent without edits" metric is still "to be instrumented".
-
-**Deliverable:** recording the sent text next to the draft and computing the difference.
+Models, evals and new features are tested in the [lab](../../lab/README.md), apart from the product.
 
 ## Off the roadmap, on purpose
 
